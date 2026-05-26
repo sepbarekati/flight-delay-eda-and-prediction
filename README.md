@@ -1,32 +1,36 @@
-# Exploratory Data Analysis of Airline Delays and Cancellations
+# U.S. Flight Delay Analysis and Prediction (2015–2017)
+
+An end-to-end data science and machine learning pipeline analyzing millions of commercial flight records to uncover operational bottlenecks and forecast severe arrival delays.
 
 ## Overview
-This project provides a comprehensive data-driven analysis of airline flight delays from 2015 to 2017. By performing Exploratory Data Analysis (EDA) and implementing predictive modeling, this project aims to uncover the hidden patterns behind flight delays, seasonal volatility, and carrier reliability.
+This project explores the systemic causes of domestic flight delays in the United States. By combining large-scale exploratory data analysis (EDA) with advanced gradient boosting classifiers, this study demonstrates how historical scheduling and operational data can be leveraged to predict flight disruptions before an aircraft leaves the gate. 
 
----
+## Project Structure
+- `Airline_Delay_Analysis.ipynb`: Jupyter notebook containing the full data pipeline, from cleaning to machine learning.
+- `airline_dataset.csv`: The optimized dataset containing U.S. flight records from 2015 to 2017. 
+- `Report.pdf`: The final academic summary of the visualizations, statistical findings, and model evaluations.
 
-## 🚀 Key Highlights
-- **Exploratory Data Analysis (EDA):** Investigated three years of flight data to identify correlations between flight timing, carrier operations, and delay causes.
-- **Data Preprocessing:** Handled significant missing values and feature engineering (e.g., extracting `DAY_OF_WEEK`, calculating aggregate delay metrics).
-- **Predictive Modeling:** Developed a classification model using **LightGBM** to predict the likelihood of flight delays (on-time vs. delayed).
-- **Performance Evaluation:** Validated model efficacy using confusion matrices and classification metrics.
+## Key Phases
+1. **Exploratory Data Analysis (EDA):** Processed millions of flight records to identify seasonal anomalies, weekly operational rhythms, and carrier/airport performance rankings. Visualized the "ripple effect" of accumulating delays throughout the day.
+2. **Root Cause Analysis:** Quantified the relationships between delay triggers using correlation matrices and aggregate breakdowns, proving that internal operational bottlenecks (Late Aircraft, Carrier delays) vastly outweigh extreme weather incidents in total minutes lost.
+3. **Predictive Modeling:** Developed a binary classification model to predict severe arrival delays (>= 15 minutes) using strictly pre-departure features.
+    - **Optimization:** Pivoted from Random Forest to **LightGBM** to efficiently handle the massive dataset size.
+    - **Class Imbalance:** Applied balanced class weights and adjusted decision thresholds to penalize the model for missing actual delays, breaking it out of the "lazy guessing" trap.
 
----
+## Key Technologies
+- **Python:** Primary language for data manipulation and modeling.
+- **Pandas & NumPy:** Processing and engineering massive tabular datasets.
+- **Scikit-Learn:** Feature engineering, train-test splitting, and performance evaluation (Classification Reports, Confusion Matrices).
+- **LightGBM:** High-performance gradient boosting framework for the final predictive model.
+- **Seaborn & Matplotlib:** Advanced statistical data visualization (Hexbins, Heatmaps, Bar Charts).
 
-## 🛠 Tech Stack
-* **Language:** Python
-* **Data Manipulation:** Pandas, NumPy
-* **Visualization:** Matplotlib, Seaborn
-* **Machine Learning:** LightGBM, Scikit-Learn
+## Metrics & Findings
+| Metric / Insight | Value / Description |
+| :--- | :--- |
+| **Dataset Scale** | 1.3+ Million training rows |
+| **Primary Delay Driver** | Late Inbound Aircraft / Carrier Inefficiency |
+| **Most Reliable Time** | Autumn Months (Sept-Nov) / Early Morning (6AM-8AM) |
+| **Model Recall (Class 1)** | 0.63 (Successfully caught 63% of true severe delays) |
 
----
-
-## 📊 Model Performance
-The LightGBM model was trained to classify flights as "On-Time" or "Delayed". The following confusion matrix summarizes the classification results:
-
-| Class | Precision | Recall | F1-Score | Support |
-| :--- | :--- | :--- | :--- | :--- |
-| On-Time (0) | 0.16 | 0.71 | 0.26 | 70,773 |
-| Delayed (1) | 0.36 | 0.04 | 0.08 | 265,859 |
-
-
+## Author
+**Sepehr Barekati**
