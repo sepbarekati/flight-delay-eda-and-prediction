@@ -24,21 +24,9 @@ This project provides a comprehensive data-driven analysis of airline flight del
 ## 📊 Model Performance
 The LightGBM model was trained to classify flights as "On-Time" or "Delayed". The following confusion matrix summarizes the classification results:
 
-![Confusion Matrix](images/confusion_matrix.png) *(Note: Replace this with the actual path to your saved image)*
-
 | Class | Precision | Recall | F1-Score | Support |
 | :--- | :--- | :--- | :--- | :--- |
 | On-Time (0) | 0.16 | 0.71 | 0.26 | 70,773 |
 | Delayed (1) | 0.36 | 0.04 | 0.08 | 265,859 |
 
-**Overall Accuracy:** 18%
 
----
-
-## 📂 Project Structure
-```text
-├── data/               # Raw and processed datasets
-├── notebooks/          # Analysis and modeling Jupyter notebooks
-├── images/             # Visualizations and confusion matrices
-├── report.pdf          # Full academic report (LaTeX)
-└── README.md
