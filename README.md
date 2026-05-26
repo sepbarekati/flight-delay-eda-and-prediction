@@ -1,4 +1,4 @@
-# Flight Delay Analytics & Prediction
+# Exploratory Data Analysis of Airline Delays and Cancellations
 
 ## Overview
 This project provides a comprehensive data-driven analysis of airline flight delays from 2015 to 2017. By performing Exploratory Data Analysis (EDA) and implementing predictive modeling, this project aims to uncover the hidden patterns behind flight delays, seasonal volatility, and carrier reliability.
